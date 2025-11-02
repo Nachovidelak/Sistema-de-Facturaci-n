@@ -1,0 +1,197 @@
+/* ==== Estilos Generales ==== */
+body {
+    background-color: #121212;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    text-align: center;
+    color: #ffffff;
+}
+
+/* ==== Botones Generales ==== */
+.green-button, .red-button, .btn-save, .btn-back,
+.ticket-actions button, .ticket-actions a, form button {
+    text-decoration: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.3s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+
+.green-button { background-color: #388e3c; }
+.green-button:hover { background-color: #2e7d32; transform: scale(1.05); }
+
+.red-button { background-color: #c62828; }
+.red-button:hover { background-color: #b71c1c; transform: scale(1.05); }
+
+.btn-save, .ticket-actions button { background-color: #28a745; }
+.btn-save:hover, .ticket-actions button:hover { background-color: #218838; transform: scale(1.05); }
+
+.btn-back, .ticket-actions a { background-color: #007bff; }
+.btn-back:hover, .ticket-actions a:hover { background-color: #0056b3; transform: scale(1.05); }
+
+form button { background-color: #1976d2; }
+form button:hover { background-color: #1565c0; transform: scale(1.05); }
+
+/* ==== Contenedores y Búsqueda ==== */
+.search-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.actions-left {
+    display: flex;
+    gap: 10px;
+}
+
+.search-input {
+    padding: 8px;
+    width: 250px;
+    background-color: #2c2c2c;
+    border: 1px solid #555;
+    border-radius: 5px;
+    color: #ffffff;
+}
+
+/* ==== Tablas ==== */
+table, .ticket-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background-color: #1f1f1f;
+    color: #ffffff;
+}
+
+th, td, .ticket-table th, .ticket-table td {
+    padding: 10px;
+    border: 1px solid #333;
+    text-align: center;
+}
+
+th, .ticket-table th {
+    background-color: #263238;
+    color: #ffffff;
+}
+
+td, .ticket-table td {
+    background-color: #2a2a2a;
+    color: #ffffff;
+}
+
+/* ==== Inputs ==== */
+input[type="number"] {
+    background-color: #2c2c2c;
+    color: #ffffff;
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 6px;
+    width: 80px;
+}
+
+/* ==== Resumen de Selección ==== */
+#resumen-seleccion {
+    position: sticky;
+    top: 10px;
+    z-index: 10;
+    margin: 10px 0 20px 0;
+    border: 2px solid #25b0e7;
+    border-radius: 8px;
+    padding: 12px;
+    background-color: #1e1e1e;
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    color: #ffffff;
+}
+
+#resumen-seleccion h3 {
+    margin-top: 0;
+    color: #ffffff;
+}
+
+#resumen-seleccion ul {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+#resumen-seleccion ul li {
+    color: #e0e0e0;
+}
+
+#total {
+    font-weight: bold;
+    margin-top: 10px;
+    color: #ffffff;
+}
+
+/* ==== Página de Ticket ==== */
+.ticket-container {
+    width: 80%;
+    margin: 20px auto;
+    background-color: #1f1f1f;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ticket-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.ticket-header h1 {
+    font-size: 2rem;
+    color: #007bff;
+}
+
+.ticket-body {
+    margin-bottom: 20px;
+}
+
+.total-container {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.ticket-footer {
+    text-align: center;
+}
+
+.ticket-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.ticket-actions button,
+.ticket-actions a {
+    padding: 10px 20px;
+    font-size: 1rem;
+}
+
+/* ==== Responsive ==== */
+@media (max-width: 768px) {
+    .ticket-container {
+        width: 100%;
+    }
+
+    .ticket-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .ticket-actions button,
+    .ticket-actions a {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}

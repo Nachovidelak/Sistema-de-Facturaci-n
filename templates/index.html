@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio - Sistema de Facturación</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background-color: #121212;
+            color: #f5f5f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.6);
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        input, button {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+        }
+
+        input {
+            background-color: #2c2c2c;
+            color: white;
+            border: 1px solid #444;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .btn {
+            background-color: #03dac5;
+            color: black;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #00bfa5;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .diferencia {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .ver-productos {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .ver-productos a {
+            text-decoration: none;
+        }
+    </style>
+    <script>
+        function actualizarDiferencia() {
+            const total = parseFloat(document.getElementById("total_hoy").dataset.total);
+            const efectivo = parseFloat(document.getElementById("efectivo").value) || 0;
+            const transferencia = parseFloat(document.getElementById("transferencia").value) || 0;
+            const debito = parseFloat(document.getElementById("debito").value) || 0;
+
+            const suma = efectivo + transferencia + debito;
+            const diferencia = total - suma;
+
+            const diferenciaElemento = document.getElementById("diferencia");
+            diferenciaElemento.textContent = diferencia.toFixed(2);
+
+            // Cambiar color según valor
+            if (diferencia < 0) {
+                diferenciaElemento.style.color = "red";
+            } else if (diferencia === 0) {
+                diferenciaElemento.style.color = "lightgreen";
+            } else {
+                diferenciaElemento.style.color = "white";
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Panel Principal</h1>
+
+        <!-- Sección de carga de productos -->
+        <div class="section">
+            <h2>📦 Cargar Producto</h2>
+            <form action="{{ url_for('agregar') }}" method="POST">
+                <div>
+                    <label for="key">Código de barra</label>
+                    <input type="text" id="key" name="key" required>
+                </div>
+                <div>
+                    <label for="name">Nombre del producto</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div>
+                    <label for="price">Precio</label>
+                    <input type="number" step="0.01" id="price" name="price" required>
+                </div>
+                <div>
+                    <label for="stock">Stock</label>
+                    <input type="number" id="stock" name="stock" required>
+                </div>
+                <button class="btn" type="submit">Agregar Producto</button>
+            </form>
+
+            <div class="ver-productos">
+                <a href="{{ url_for('ver_productos') }}"><button class="btn">🔍 Ver Productos</button></a>
+            </div>
+        </div>
+
+        <!-- Sección del sistema de facturación -->
+        <div class="section">
+            <h2>🧾 Cierre de Caja Diario</h2>
+            <div>
+                <p>Venta total diaria: <strong id="total_hoy" data-total="{{ total_hoy }}">${{ total_hoy }}</strong></p>
+            </div>
+            <form method="POST" action="{{ url_for('guardar_resumen_dia') }}">
+                <div>
+                    <label for="debito">💳 Débito</label>
+                    <input type="number" id="debito" name="debito" step="0.01" required oninput="actualizarDiferencia()">
+                </div>
+                <div>
+                    <label for="transferencia">🏦 Transferencia</label>
+                    <input type="number" id="transferencia" name="transferencia" step="0.01" required oninput="actualizarDiferencia()">
+                </div>
+                <div>
+                    <label for="efectivo">💵 Efectivo</label>
+                    <input type="number" id="efectivo" name="efectivo" step="0.01" required oninput="actualizarDiferencia()">
+                </div>
+
+                <div class="diferencia">
+                    <strong>Diferencia restante: $<span id="diferencia">{{ total_hoy }}</span></strong>
+                </div>
+
+                <button class="btn" type="submit">💾 Guardar Resumen del Día</button>
+            </form>
+
+            <form method="POST" action="{{ url_for('resetear_dia') }}" style="margin-top: 20px;">
+                <button class="btn" type="submit">🔄 Restablecer Sistema de Facturación</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

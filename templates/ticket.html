@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket de Factura</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #333;
+            color: white;
+            padding: 20px;
+        }
+
+        .ticket-container {
+            background-color: #444;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            width: 60%;
+            margin: 0 auto;
+        }
+
+        .ticket-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .ticket-header h1 {
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .ticket-header p {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .ticket-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .ticket-table th, .ticket-table td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #666;
+        }
+
+        .ticket-table th {
+            background-color: #555;
+        }
+
+        .ticket-body {
+            margin-top: 20px;
+        }
+
+        .total-container {
+            font-size: 18px;
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .total-container strong {
+            color: #f9a825;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #f9a825;
+            color: white;
+            border: none;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #f57f17;
+        }
+
+        .back-btn {
+            background-color: #007bff;
+            margin-top: 10px;
+        }
+
+        .back-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="ticket-container">
+    <div class="ticket-header">
+        <h1>Ticket #{{ numero_ticket }}</h1>
+        <p>{{ fecha }}</p>
+    </div>
+
+    <div class="ticket-body">
+        <table class="ticket-table">
+            <thead>
+                <tr>
+                    <th>Código de Barra</th>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for producto in selected_products %}
+                <tr>
+                    <td>{{ producto.key }}</td>
+                    <td>{{ producto.name }}</td>
+                    <td>${{ producto.price }}</td>
+                    <td>{{ producto.quantity }}</td>
+                    <td>${{ producto.total }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="total-container">
+            <strong>Total: ${{ total_factura }}</strong>
+        </div>
+    </div>
+
+    <button onclick="window.print()" class="btn">Imprimir Ticket</button>
+    <a href="{{ url_for('ver_productos') }}" class="btn back-btn">Volver</a>
+</div>
+
+</body>
+</html>
